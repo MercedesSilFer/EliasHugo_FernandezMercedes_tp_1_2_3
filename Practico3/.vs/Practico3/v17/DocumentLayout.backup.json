@@ -1,0 +1,103 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\silva\\source\\repos\\Practico3\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|c:\\users\\silva\\source\\repos\\practico3\\mdiparent1.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|solutionrelative:mdiparent1.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|c:\\users\\silva\\source\\repos\\practico3\\mdiparent1.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form",
+      "RelativeMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|solutionrelative:mdiparent1.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|c:\\users\\silva\\source\\repos\\practico3\\peque\u00F1o formulario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|solutionrelative:peque\u00F1o formulario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|c:\\users\\silva\\source\\repos\\practico3\\peque\u00F1o formulario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form",
+      "RelativeMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|solutionrelative:peque\u00F1o formulario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|c:\\users\\silva\\source\\repos\\practico3\\peque\u00F1o formulario.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{8B76D45A-F2C3-4E61-99BC-0FEA5D29C375}|Practico3.vbproj|solutionrelative:peque\u00F1o formulario.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MDIParent1.vb",
+              "DocumentMoniker": "C:\\Users\\silva\\source\\repos\\Practico3\\MDIParent1.vb",
+              "RelativeDocumentMoniker": "MDIParent1.vb",
+              "ToolTip": "C:\\Users\\silva\\source\\repos\\Practico3\\MDIParent1.vb",
+              "RelativeToolTip": "MDIParent1.vb",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-08-17T01:06:47.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MDIParent1.vb [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\silva\\source\\repos\\Practico3\\MDIParent1.vb",
+              "RelativeDocumentMoniker": "MDIParent1.vb",
+              "ToolTip": "C:\\Users\\silva\\source\\repos\\Practico3\\MDIParent1.vb [Dise\u00F1o]",
+              "RelativeToolTip": "MDIParent1.vb [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-08-17T01:02:23.313Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Peque\u00F1o Formulario.Designer.vb",
+              "DocumentMoniker": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.Designer.vb",
+              "RelativeDocumentMoniker": "Peque\u00F1o Formulario.Designer.vb",
+              "ToolTip": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.Designer.vb",
+              "RelativeToolTip": "Peque\u00F1o Formulario.Designer.vb",
+              "ViewState": "AgIAAGUBAAAAAAAAAAD4v3IBAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-08-16T16:32:29.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Peque\u00F1o Formulario.vb",
+              "DocumentMoniker": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.vb",
+              "RelativeDocumentMoniker": "Peque\u00F1o Formulario.vb",
+              "ToolTip": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.vb",
+              "RelativeToolTip": "Peque\u00F1o Formulario.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-08-16T14:58:55.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Peque\u00F1o Formulario.vb [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.vb",
+              "RelativeDocumentMoniker": "Peque\u00F1o Formulario.vb",
+              "ToolTip": "C:\\Users\\silva\\source\\repos\\Practico3\\Peque\u00F1o Formulario.vb [Dise\u00F1o]",
+              "RelativeToolTip": "Peque\u00F1o Formulario.vb [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-08-16T01:57:12.265Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

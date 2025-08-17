@@ -1,0 +1,124 @@
+﻿Imports System.ComponentModel
+Imports System.Text.RegularExpressions
+
+Public Class Form1
+    ' Permitir solo números en TDni y teclas de control (como retroceso)
+    Private Sub TDni_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TDni.KeyPress
+        If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then
+            e.Handled = True 'Bloquear el carácter si no es un dígito o una tecla de control
+            ErrorProvider1.SetError(TDni, "Solo se permiten números en el campo DNI")
+        Else
+            ErrorProvider1.SetError(TDni, "")
+        End If
+    End Sub
+
+    ' Permitir solo letras en TApellido
+    Private Sub TApellido_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TApellido.KeyPress
+        If Not Char.IsControl(e.KeyChar) AndAlso Not Regex.IsMatch(e.KeyChar, "^[a-zA-Z ]$") Then
+            e.Handled = True
+            ErrorProvider2.SetError(TApellido, "Solo se permiten letras en el campo Apellido")
+        Else
+            ErrorProvider2.SetError(TApellido, "")
+        End If
+    End Sub
+
+    ' Permitir solo letras en TNombre, teclas de control (como retroceso) y espacios
+    Private Sub TNombre_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TNombre.KeyPress
+        If Not Char.IsControl(e.KeyChar) AndAlso Not Regex.IsMatch(e.KeyChar, "^[a-zA-Z ]$") Then
+            e.Handled = True
+            ErrorProvider3.SetError(TNombre, "Solo se permiten letras en el campo Nombre")
+        Else
+            ErrorProvider3.SetError(TNombre, "")
+        End If
+    End Sub
+
+    Private Sub TGuardar_Click(sender As Object, e As EventArgs) Handles TGuardar.Click
+        'Verifica si algún campo esta vacío
+        If String.IsNullOrWhiteSpace(TDni.Text) Or String.IsNullOrWhiteSpace(TApellido.Text) Or String.IsNullOrWhiteSpace(TNombre.Text) Then
+            LModificar.Text = If(Not String.IsNullOrWhiteSpace(TApellido.Text) AndAlso Not String.IsNullOrWhiteSpace(TNombre.Text), TNombre.Text & " " & TApellido.Text, TNombre.Text & TApellido.Text)
+            MessageBox.Show("Debe completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End If
+        'Modifica el label con el nombre y apellido ingresado
+        LModificar.Text = TNombre.Text & " " & TApellido.Text
+        'Consulta de confirmación
+        Dim ask As MsgBoxResult = MessageBox.Show("Seguro que desea insertar un nuevo Cliente?", "Confirmar inserción", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1)
+        If ask = MsgBoxResult.Yes Then
+            MessageBox.Show("El Cliente: " & TNombre.Text & TApellido.Text & " se insertó correctamente", "Guardar", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Else
+            MessageBox.Show("Inserción cancelada", "Cancelación", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        End If
+    End Sub
+
+    Private Sub TEliminar_Click(sender As Object, e As EventArgs) Handles TEliminar.Click
+        ' Verifica si todos los campos están completos
+        Dim dniCompleto As Boolean = Not String.IsNullOrWhiteSpace(TDni.Text)
+        Dim apellidoCompleto As Boolean = Not String.IsNullOrWhiteSpace(TApellido.Text)
+        Dim nombreCompleto As Boolean = Not String.IsNullOrWhiteSpace(TNombre.Text)
+
+        If dniCompleto AndAlso apellidoCompleto AndAlso nombreCompleto Then
+            ' Construye el nombre completo del cliente a eliminar
+            Dim nombreCompletoStr As String = TNombre.Text & " " & TApellido.Text
+            ' Advertencia con foco en el botón No
+            Dim ask As MsgBoxResult = MessageBox.Show("Está apunto de eliminar el Cliente: " & nombreCompletoStr, "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2)
+            If ask = MsgBoxResult.Yes Then
+                ' Limpia los campos de entrada
+                TDni.Clear()
+                TApellido.Clear()
+                TNombre.Clear()
+                LModificar.Text = "modificar" ' Limpia el label de modificación
+                ' Si se confirma la eliminación, muestra un mensaje de éxito
+                MessageBox.Show("El Cliente: " & nombreCompletoStr & " se eliminó correctamente", "Eliminar", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            End If
+        Else
+            ' Limpia solo los campos que estén llenos
+            If dniCompleto Then TDni.Clear()
+            If apellidoCompleto Then TApellido.Clear()
+            If nombreCompleto Then TNombre.Clear()
+            LModificar.Text = "modificar"
+        End If
+    End Sub
+
+    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
+
+    Private Sub TDni_Validating(sender As Object, e As CancelEventArgs) Handles TDni.Validating
+        Dim dniLength As Integer = TDni.Text.Length
+        If dniLength = 0 Then
+            ErrorProvider1.SetError(TDni, "")
+            e.Cancel = False
+        ElseIf dniLength < 7 Or dniLength > 8 Then
+            ErrorProvider1.SetError(TDni, "El DNI debe tener entre 7 y 8 dígitos")
+            e.Cancel = True
+        Else
+            ErrorProvider1.SetError(TDni, "")
+        End If
+    End Sub
+
+    Private Sub TApellido_Validating(sender As Object, e As CancelEventArgs) Handles TApellido.Validating
+        Dim apellidoLength As Integer = TApellido.Text.Length
+        If apellidoLength = 0 Then
+            ErrorProvider2.SetError(TApellido, "")
+            e.Cancel = False
+        ElseIf apellidoLength < 2 Or apellidoLength > 50 Then
+            ErrorProvider2.SetError(TApellido, "El Apellido debe tener entre 2 y 50 caracteres")
+            e.Cancel = True
+        Else
+            ErrorProvider2.SetError(TApellido, "")
+        End If
+    End Sub
+
+    Private Sub TNombre_Validating(sender As Object, e As CancelEventArgs) Handles TNombre.Validating
+        Dim nombreLength As Integer = TNombre.Text.Length
+        If nombreLength = 0 Then
+            ErrorProvider3.SetError(TNombre, "")
+            e.Cancel = False
+        ElseIf nombreLength < 2 Or nombreLength > 30 Then
+            ErrorProvider3.SetError(TNombre, "El Nombre debe tener entre 2 y 30 caracteres")
+            e.Cancel = True
+        Else
+            ErrorProvider3.SetError(TNombre, "")
+        End If
+    End Sub
+End Class
